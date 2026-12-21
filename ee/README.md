@@ -40,6 +40,8 @@ See section 21 of [docs/plans/TECHNICAL_PLAN.md](../docs/plans/TECHNICAL_PLAN.md
 
 ## Running it
 
+To deploy the managed service, follow [docs/CLOUD_DEPLOYMENT.md](../docs/CLOUD_DEPLOYMENT.md). To run it on your own machine:
+
 ```sh
 pnpm build
 OPENBOTS_DEPLOYMENT=managed OPENBOTS_DEV_LOG_EMAIL_LINKS=1 \

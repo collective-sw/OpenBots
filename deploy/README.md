@@ -2,6 +2,8 @@
 
 Templates for running OpenBots around the clock on a machine you rent, so Bots and Routines keep working while your Mac sleeps. Your phone reaches the server through the private relay, so none of them needs a public address, DNS or a certificate. Background: [docs/plans/MOBILE_AND_VM_PLAN.md](../docs/plans/MOBILE_AND_VM_PLAN.md) section 8, and the [VM setup guide](../docs/VM_SETUP.md).
 
+These templates are for running OpenBots for yourself. Deploying the managed service is a different setup: see [docs/CLOUD_DEPLOYMENT.md](../docs/CLOUD_DEPLOYMENT.md).
+
 ## Two shapes
 
 | Shape                | What runs                                                                                                                                                                                      | Use it where                                                                                                                  |
