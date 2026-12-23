@@ -89,7 +89,7 @@ describe('.env.example', () => {
 
   it('pulls images from one prefix, the release workflow namespace by default', () => {
     const prefix = example.OPENBOTS_IMAGE_PREFIX!;
-    expect(prefix).toBe('ghcr.io/danielpang/openbots');
+    expect(prefix).toBe('ghcr.io/collective-sw/openbots');
     expect(DEFAULT_SANDBOX_IMAGE).toBe(`${prefix}/computer:latest`);
     const compose = readFileSync(
       new URL('../../../docker/docker-compose.yml', import.meta.url),

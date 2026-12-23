@@ -28,6 +28,9 @@ export type ImageArch = 'amd64' | 'arm64';
 /** The repository the release workflow publishes to when the app does not say otherwise. */
 export const DEFAULT_RELEASE_REPOSITORY = 'collective-sw/OpenBots';
 
+/** Where earlier releases published their images, before the repository moved; later releases are not there. */
+export const RETIRED_IMAGE_PREFIXES: readonly string[] = ['ghcr.io/danielpang/openbots'];
+
 export type ReleaseImageFailure = 'arch' | 'download' | 'checksum' | 'load';
 
 export class ReleaseImageError extends Error {

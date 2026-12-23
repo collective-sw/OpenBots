@@ -1,6 +1,6 @@
 # The standalone image
 
-`ghcr.io/danielpang/openbots/standalone` runs the whole of OpenBots in one container with one
+`ghcr.io/collective-sw/openbots/standalone` runs the whole of OpenBots in one container with one
 volume: the server, PostgreSQL, Redis and the Bots' computer. It is for platforms that run one
 container and no Docker inside it (Fly Machines, Sprites, Railway, Render) and for a plain
 `docker run` on a machine you own. Where Docker is available, the compose stack (`install.sh`) is
@@ -12,7 +12,7 @@ docker run -d --name openbots --restart unless-stopped \
   --log-opt max-size=10m --log-opt max-file=3 \
   -v openbots-data:/data -p 127.0.0.1:3000:3000 \
   -e OPENBOTS_RELAY_URL=wss://<the relay> \
-  ghcr.io/danielpang/openbots/standalone:latest
+  ghcr.io/collective-sw/openbots/standalone:latest
 docker exec -it openbots openbots pair
 ```
 
@@ -249,14 +249,14 @@ relay as one server, and the phone's traffic goes to whichever linked last. Stop
 Pull the new image, stop the old container cleanly, and start a new one on the same volume:
 
 ```sh
-docker pull ghcr.io/danielpang/openbots/standalone:latest
+docker pull ghcr.io/collective-sw/openbots/standalone:latest
 docker stop -t 60 openbots
 docker rm openbots
 docker run -d --name openbots --restart unless-stopped \
   --stop-timeout 60 --pids-limit 4096 --cap-add NET_ADMIN \
   --log-opt max-size=10m --log-opt max-file=3 \
   -v openbots-data:/data -p 127.0.0.1:3000:3000 \
-  ghcr.io/danielpang/openbots/standalone:latest
+  ghcr.io/collective-sw/openbots/standalone:latest
 ```
 
 Not `docker rm -f`: it kills PostgreSQL without a shutdown, and the next start has to recover the

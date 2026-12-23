@@ -24,7 +24,7 @@ docker run -d --name openbots --restart unless-stopped \
   --log-opt max-size=10m --log-opt max-file=3 \
   -v /data:/data -p 127.0.0.1:3000:3000 \
   -e OPENBOTS_RELAY_URL=wss://<the relay> \
-  ghcr.io/danielpang/openbots/standalone:<release>
+  ghcr.io/collective-sw/openbots/standalone:<release>
 ```
 
 Set `OPENBOTS_RELAY_URL`: a paused or private Sprite has no other way for the phone to reach it. [docker/standalone/README.md](../../docker/standalone/README.md) explains the other flags.
@@ -60,7 +60,7 @@ When a Sprite pauses, every process in it stops where it is, and resumes where i
 
 ## Upgrade and backups
 
-`docker pull ghcr.io/danielpang/openbots/standalone:<new release>`, then `docker stop -t 60 openbots && docker rm openbots` (not `docker rm -f`, which kills Postgres without a shutdown) and run the container again with the same `docker run` line. Migrations run at start and `/data` stays.
+`docker pull ghcr.io/collective-sw/openbots/standalone:<new release>`, then `docker stop -t 60 openbots && docker rm openbots` (not `docker rm -f`, which kills Postgres without a shutdown) and run the container again with the same `docker run` line. Migrations run at start and `/data` stays.
 
 Backups: `docker exec openbots openbots backup` writes a new `/data/backups/<timestamp>/` each time, on the same disk as the database; copy it and the master key off the Sprite and delete it there. Restore with `docker exec openbots openbots restore /data/backups/<timestamp> --yes`.
 

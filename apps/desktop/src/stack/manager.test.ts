@@ -483,6 +483,45 @@ describe('createStackManager', () => {
     expect(exec.mock.calls.some(([, args]) => (args as string[]).includes('up'))).toBe(false);
   });
 
+  it('moves a `.env` off a retired registry with its upgrade, and back when the pull fails', async () => {
+    const run = async (prefix: string, version: string, pullCode: number) => {
+      const env = `POSTGRES_PASSWORD=pw\nOPENBOTS_IMAGE_PREFIX=${prefix}\nOPENBOTS_VERSION=${version}\n${RECORDED}`;
+      const files = memoryFiles({
+        [paths.envTemplate]: `${TEMPLATE}OPENBOTS_IMAGE_PREFIX=ghcr.io/new/openbots\n`,
+        [paths.envFile]: env,
+      });
+      const manager = createStackManager({
+        portFree: allFree,
+        paths,
+        files,
+        exec: composeExec({ pull: { code: pullCode, stdout: '', stderr: 'no network' } }),
+        detect: async () => READY,
+        serverVersion: '0.4.0',
+        retiredImagePrefixes: ['ghcr.io/old/openbots'],
+      });
+      await manager.upgrade().catch(() => {});
+      const after = await files.readFile(paths.envFile);
+      return [
+        /^OPENBOTS_IMAGE_PREFIX=(.*)$/m.exec(after)![1],
+        /^OPENBOTS_VERSION=(.*)$/m.exec(after)![1],
+      ];
+    };
+    expect(await run('ghcr.io/old/openbots', '0.3.0', 0)).toEqual([
+      'ghcr.io/new/openbots',
+      '0.4.0',
+    ]);
+    // The old release may be in the old registry alone.
+    expect(await run('ghcr.io/old/openbots', '0.3.0', 1)).toEqual([
+      'ghcr.io/old/openbots',
+      '0.3.0',
+    ]);
+    // A mirror or a fork the owner chose stays.
+    expect(await run('ghcr.io/ada/openbots', '0.3.0', 0)).toEqual([
+      'ghcr.io/ada/openbots',
+      '0.4.0',
+    ]);
+  });
+
   it('starts without pulling when the release is current, and Update always pulls', async () => {
     const files = memoryFiles({
       [paths.envFile]: `POSTGRES_PASSWORD=pw\nOPENBOTS_VERSION=0.4.0\n${RECORDED}`,
@@ -999,9 +1038,9 @@ describe('development images', () => {
 });
 
 describe('the GitHub Release fallback', () => {
-  const PREFIX = 'ghcr.io/danielpang/openbots';
+  const PREFIX = 'ghcr.io/collective-sw/openbots';
   const DENIED =
-    'Error response from daemon: Head "https://ghcr.io/v2/danielpang/openbots/server/manifests/0.4.0": denied';
+    'Error response from daemon: Head "https://ghcr.io/v2/collective-sw/openbots/server/manifests/0.4.0": denied';
   const pinned = `POSTGRES_PASSWORD=pw\nOPENBOTS_VERSION=0.4.0\n${RECORDED}`;
 
   /** Docker with nothing of the release here: the registry denies the pull. */

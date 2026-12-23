@@ -14,7 +14,7 @@ set -euo pipefail
 
 : "${TAG:?TAG is required, such as v1.2.0}"
 : "${REPOSITORY:?REPOSITORY is required, such as collective-sw/OpenBots}"
-: "${IMAGE_PREFIX:?IMAGE_PREFIX is required, such as ghcr.io/danielpang/openbots}"
+: "${IMAGE_PREFIX:?IMAGE_PREFIX is required, such as ghcr.io/collective-sw/openbots}"
 SIGNED="${SIGNED:-false}"
 PRERELEASE="${PRERELEASE:-false}"
 PRIVATE_IMAGES="${PRIVATE_IMAGES:-}"

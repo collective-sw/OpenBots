@@ -64,7 +64,9 @@ function fakeDocker(result: (args: string[]) => Partial<ExecResult> = () => ({})
     return {
       code: 0,
       stdout:
-        args[0] === 'load' ? `Loaded image: ghcr.io/danielpang/openbots/${image}:${VERSION}\n` : '',
+        args[0] === 'load'
+          ? `Loaded image: ghcr.io/collective-sw/openbots/${image}:${VERSION}\n`
+          : '',
       stderr: '',
       ...result(args),
     };
@@ -111,7 +113,7 @@ describe('loadReleaseImages', () => {
     expect(loaded).toEqual(
       RELEASE_IMAGES.map((image) => ({
         image,
-        loaded: [`ghcr.io/danielpang/openbots/${image}:1.2.0`],
+        loaded: [`ghcr.io/collective-sw/openbots/${image}:1.2.0`],
       })),
     );
     const server = progress.filter((p) => p.image === 'server');
@@ -220,7 +222,7 @@ describe('loadReleaseImages', () => {
     );
     expect(fork.calls.map((c) => c.args)).toContainEqual([
       'tag',
-      'ghcr.io/danielpang/openbots/server:1.2.0',
+      'ghcr.io/collective-sw/openbots/server:1.2.0',
       'ghcr.io/ada/openbots/server:1.2.0',
     ]);
     expect(loaded[0]!.tagged).toBe('ghcr.io/ada/openbots/server:1.2.0');
@@ -231,7 +233,7 @@ describe('loadReleaseImages', () => {
         version: VERSION,
         arch: 'arm64',
         images: ['server'],
-        imagePrefix: 'ghcr.io/danielpang/openbots',
+        imagePrefix: 'ghcr.io/collective-sw/openbots',
       },
       { ...deps, exec: same.exec },
     );

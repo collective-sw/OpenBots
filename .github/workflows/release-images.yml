@@ -57,7 +57,7 @@ on:
         type: boolean
         default: false
       image-prefix:
-        description: Registry namespace, such as ghcr.io/danielpang/openbots
+        description: Registry namespace, such as ghcr.io/collective-sw/openbots
         type: string
         required: true
       publish:

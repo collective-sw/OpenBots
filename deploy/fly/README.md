@@ -14,7 +14,7 @@ fly launch --copy-config --no-deploy --name <your app>
 fly volumes create data --size 10            # in the app's primary region
 ```
 
-`fly launch` keeps this file's settings and writes your app name and region into it. Before the first deploy, pick a release in `[build] image` (for example `ghcr.io/danielpang/openbots/standalone:1.2`), so a deploy never upgrades by surprise.
+`fly launch` keeps this file's settings and writes your app name and region into it. Before the first deploy, pick a release in `[build] image` (for example `ghcr.io/collective-sw/openbots/standalone:1.2`), so a deploy never upgrades by surprise.
 
 ## Settings
 

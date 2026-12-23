@@ -8,7 +8,7 @@ One image can serve several containers, so the image count is not the service co
 
 ## The five images
 
-Published under `ghcr.io/danielpang/openbots/<image>:<version>`; forks and development builds can
+Published under `ghcr.io/collective-sw/openbots/<image>:<version>`; forks and development builds can
 use another prefix.
 
 | Image                  | What it is                                                                           | Why it exists and how it is used                                                                                                                                                                                                                                                                        |

@@ -6,7 +6,7 @@
 # one container and no Docker inside it (Fly Machines, Sprites, Railway,
 # Render) and for a plain `docker run`. Build from the repository root:
 #
-#   docker build -f docker/standalone.Dockerfile -t ghcr.io/danielpang/openbots/standalone .
+#   docker build -f docker/standalone.Dockerfile -t ghcr.io/collective-sw/openbots/standalone .
 #
 # The JavaScript build (base-build, build) runs on the build platform, so an
 # arm64 image built on an amd64 runner compiles TypeScript and bundles the

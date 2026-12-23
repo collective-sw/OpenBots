@@ -21,7 +21,7 @@ kill_timeout = "60s"
 [build]
   # Pin a release (:1.2 follows its fixes, :1.2.0 never moves) so a deploy
   # never upgrades by surprise. Upgrade by changing it and running `fly deploy`.
-  image = "ghcr.io/danielpang/openbots/standalone:latest"
+  image = "ghcr.io/collective-sw/openbots/standalone:latest"
 
 [env]
   # Everything else comes from /data/.env, which the image writes on first

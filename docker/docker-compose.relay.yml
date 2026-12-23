@@ -16,7 +16,7 @@ name: openbots
 services:
   relay:
     # Published by .github/workflows/release.yml with the other images.
-    image: ${OPENBOTS_IMAGE_PREFIX:-ghcr.io/danielpang/openbots}/relay:${OPENBOTS_VERSION:-latest}
+    image: ${OPENBOTS_IMAGE_PREFIX:-ghcr.io/collective-sw/openbots}/relay:${OPENBOTS_VERSION:-latest}
     # Used when the image is not published or not pullable: builds this checkout.
     build:
       context: .
