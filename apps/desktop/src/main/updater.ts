@@ -31,7 +31,7 @@ export interface ManualUpdateOptions {
  * Older latest-mac.yml manifests list only the ZIP (dmg.writeUpdateInfo is false).
  * That exact version's ZIP also identifies the release; the service verifies the DMG exists.
  */
-export function manualDownloadUrl(info: UpdateInfo, repository = 'danielpang/OpenBots'): string {
+export function manualDownloadUrl(info: UpdateInfo, repository = 'collective-sw/OpenBots'): string {
   const version = info.version;
   const tag = (info as UpdateInfo & { tag?: unknown }).tag;
   const name = `OpenBots-${version}-universal.dmg`;

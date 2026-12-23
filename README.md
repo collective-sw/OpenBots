@@ -7,7 +7,7 @@
 <p align="center">
   Your own team of AI Bots, on your own computer or server.<br>
   <a href="https://open-bots-www.vercel.app">Website</a> ·
-  <a href="https://github.com/danielpang/OpenBots/releases/latest">Download for Mac</a> ·
+  <a href="https://github.com/collective-sw/OpenBots/releases/latest">Download for Mac</a> ·
   <a href="docs/CONTRIBUTING.md">Contribute</a>
 </p>
 
@@ -29,7 +29,7 @@ several into a group, and use Routines to start work on a schedule.
 1. Install and start [Docker Desktop](https://www.docker.com/products/docker-desktop/) or
    [OrbStack](https://orbstack.dev).
 2. Download the Mac app `OpenBots-<version>-universal.dmg` from the
-   [latest release](https://github.com/danielpang/OpenBots/releases/latest) or from our [download link](https://openbots.sh/download/mac) then drag OpenBots into
+   [latest release](https://github.com/collective-sw/OpenBots/releases/latest) or from our [download link](https://openbots.sh/download/mac) then drag OpenBots into
    Applications. It supports Apple Silicon and Intel Macs.
 3. Open OpenBots and choose **Run OpenBots on this Mac**. Let it download and start the local stack.
 4. Follow setup to create your account, add a model provider key and create your first Bot.
@@ -75,7 +75,7 @@ by code running as the shared `coder` user.
 
 - [Architecture and the five Docker images](docs/ARCHITECTURE.md)
 - [Self-hosting reference: install, upgrade, backup and development](docs/SELF_HOSTING.md)
-- [Contributing](docs/CONTRIBUTING.md) · [Report a bug or suggest an idea](https://github.com/danielpang/OpenBots/issues)
+- [Contributing](docs/CONTRIBUTING.md) · [Report a bug or suggest an idea](https://github.com/collective-sw/OpenBots/issues)
 - [License](LICENSE) · [Terms and Conditions](docs/TERMS.md)
 
 <a href="https://buymeacoffee.com/dpang"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=dpang&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="40"></a>

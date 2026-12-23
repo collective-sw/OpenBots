@@ -12,7 +12,7 @@
 # owner, and the console log is readable by anyone the account lets read it.
 #
 # Set OPENBOTS_RELEASE below to a release from
-# https://github.com/danielpang/OpenBots/releases, and OPENBOTS_RELAY_URL to
+# https://github.com/collective-sw/OpenBots/releases, and OPENBOTS_RELAY_URL to
 # the relay your phone goes through. Without a relay URL the phone cannot
 # reach an instance with no inbound rule; setup warns in the console log.
 #
@@ -44,7 +44,7 @@ write_files:
       # relay is its only way in.
       OPENBOTS_RELEASE=1.0.0
       OPENBOTS_RELAY_URL=
-      OPENBOTS_GITHUB_OWNER=danielpang
+      OPENBOTS_GITHUB_OWNER=collective-sw
       DIR=/opt/openbots
 
       # Docker Engine and Compose from Docker's apt repository
@@ -89,7 +89,8 @@ write_files:
 
       # Starts the stack, waits for /readyz and pairs. With no terminal here,
       # install.sh writes the output to openbots-pair.txt beside .env only.
-      OPENBOTS_GITHUB_OWNER="$OPENBOTS_GITHUB_OWNER" bash install.sh --pair
+      # The bundle names its own images.
+      bash install.sh --pair
       install -m 0600 -o root -g root openbots-pair.txt /root/openbots-pair.txt
       echo "OpenBots is in $DIR/openbots-$OPENBOTS_RELEASE. The pairing code is in /root/openbots-pair.txt."
 

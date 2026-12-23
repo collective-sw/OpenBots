@@ -34,8 +34,8 @@ describe('navigationVerdict', () => {
   it('opens every other GitHub and Google page in the browser', () => {
     for (const url of [
       'https://github.com/',
-      'https://github.com/danielpang/OpenBots',
-      'https://github.com/danielpang/OpenBots/issues/1',
+      'https://github.com/collective-sw/OpenBots',
+      'https://github.com/collective-sw/OpenBots/issues/1',
       'https://github.com/settings/applications',
       'https://github.com/loginx',
       'https://github.com/sessionsx/1',

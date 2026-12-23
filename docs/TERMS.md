@@ -166,5 +166,5 @@ your use ends.
 ## 13. Contact
 
 Questions about these Terms can be raised as an issue on the
-[OpenBots GitHub repository](https://github.com/danielpang/OpenBots/issues). Report security
+[OpenBots GitHub repository](https://github.com/collective-sw/OpenBots/issues). Report security
 issues privately by opening a private security advisory on that repository.

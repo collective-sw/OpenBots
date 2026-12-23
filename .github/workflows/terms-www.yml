@@ -109,7 +109,7 @@ jobs:
             body=$(printf '%s\n\n%s\n\n%s\n' \
               "Updates the website's copy of the Terms (served at \`/terms/\`) to match docs/TERMS.md in $PR_URL." \
               "Merge this together with $PR_URL so the website and the project show the same Terms." \
-              "Opened by the terms-www workflow in danielpang/OpenBots. Pushes to that pull request update this one.")
+              "Opened by the terms-www workflow in collective-sw/OpenBots. Pushes to that pull request update this one.")
             url=$(gh pr create -R "$WWW_REPO" --base main --head "$WWW_BRANCH" \
               --title "Update the Terms: $PR_TITLE" --body "$body")
           fi

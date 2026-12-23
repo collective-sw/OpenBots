@@ -13,10 +13,10 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const REPO_URL = 'https://github.com/danielpang/OpenBots';
+const REPO_URL = 'https://github.com/collective-sw/OpenBots';
 
 const NOTICE =
-  '<!-- Copy of docs/TERMS.md in https://github.com/danielpang/OpenBots. Edit that file; a workflow there opens a pull request with the new copy. -->';
+  '<!-- Copy of docs/TERMS.md in https://github.com/collective-sw/OpenBots. Edit that file; a workflow there opens a pull request with the new copy. -->';
 
 /** Rewrites a link target relative to docs/ into an absolute GitHub URL. */
 function absolute(target) {

@@ -13,7 +13,7 @@
 // package.json also gets electron-updater's installed version in place of
 // pnpm's `catalog:`, which electron-builder cannot read.
 
-const DEFAULT_REPOSITORY = 'danielpang/OpenBots';
+const DEFAULT_REPOSITORY = 'collective-sw/OpenBots';
 
 /** `{ owner, repo, slug }` from GITHUB_REPOSITORY (`owner/repo`), or the default. */
 function releaseRepository(env = process.env) {

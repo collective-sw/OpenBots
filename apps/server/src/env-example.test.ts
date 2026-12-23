@@ -67,7 +67,7 @@ describe('.env.example', () => {
       )![1];
     const dir = /DIR="\$\{OPENBOTS_DIR:-(\w+)\}"/.exec(install)![1];
     expect(commands).toContain(
-      `git clone https://github.com/danielpang/${repo}.git ${dir}\ncd ${dir}\n`,
+      `git clone https://github.com/collective-sw/${repo}.git ${dir}\ncd ${dir}\n`,
     );
     expect(commands).toContain('(umask 077 && cp .env.example .env)');
     // The same generators for the master key and the database password.
