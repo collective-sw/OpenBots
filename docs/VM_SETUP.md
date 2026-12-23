@@ -26,7 +26,7 @@ Provider-specific provisioning: [EC2](../deploy/ec2/README.md). Single-container
 Run on the VM:
 
 ```sh
-git clone https://github.com/danielpang/OpenBots.git
+git clone https://github.com/collective-sw/OpenBots.git
 cd OpenBots
 bash install.sh --no-start
 ```

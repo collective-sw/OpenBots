@@ -11,7 +11,7 @@ Engine on Linux), and `git` to install from the repository.
 
 ### From a GitHub Release
 
-Each [release](https://github.com/danielpang/OpenBots/releases) carries:
+Each [release](https://github.com/collective-sw/OpenBots/releases) carries:
 
 - **The Mac app**, `OpenBots-<version>-universal.dmg` (Apple Silicon and Intel). It connects to an
   OpenBots account or your own server, or runs everything on the Mac with Docker Desktop or
@@ -21,7 +21,7 @@ Each [release](https://github.com/danielpang/OpenBots/releases) carries:
   set to that release's images, `install.sh` and the backup and restore scripts. No `git` needed:
 
   ```sh
-  curl -fsSLO https://github.com/danielpang/OpenBots/releases/download/v<version>/openbots-compose-<version>.tar.gz
+  curl -fsSLO https://github.com/collective-sw/OpenBots/releases/download/v<version>/openbots-compose-<version>.tar.gz
   tar -xzf openbots-compose-<version>.tar.gz
   cd openbots-<version>
   bash install.sh
@@ -39,14 +39,14 @@ The install script clones into `OpenBots`, copies `.env.example` to `.env`, gene
 `DATABASE_URL`) and runs `docker compose up -d`. A rerun keeps an existing `.env`, key and password.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/danielpang/OpenBots/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/collective-sw/OpenBots/main/install.sh | bash
 # or, from a checkout: bash install.sh [--dir <path>] [--ref <tag>] [--no-start] [--pair]
 ```
 
 By hand, the same steps:
 
 ```sh
-git clone https://github.com/danielpang/OpenBots.git OpenBots
+git clone https://github.com/collective-sw/OpenBots.git OpenBots
 cd OpenBots
 (umask 077 && cp .env.example .env)
 openssl rand -base64 32   # the master key

@@ -4,7 +4,7 @@
 # passwords and starts the stack. Then open the printed URL; the first-run
 # wizard creates the admin.
 #
-#   curl -fsSL https://raw.githubusercontent.com/danielpang/OpenBots/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/collective-sw/OpenBots/main/install.sh | bash
 #   bash install.sh [--dir <path>] [--ref <branch or tag>] [--no-start] [--pair]
 #
 # --pair prints a QR code for pairing the OpenBots phone app once the stack is
@@ -16,12 +16,12 @@
 # carries (openbots-compose-<version>.tar.gz), it uses that directory instead
 # of cloning and needs no git. It never overwrites an existing .env, master
 # key or database password, so running it again is safe. Environment:
-# OPENBOTS_GITHUB_OWNER (default danielpang; a new .env pulls that owner's
-# images), OPENBOTS_REPO (clone URL, default that owner's OpenBots), OPENBOTS_DIR
-# (default ./OpenBots).
+# OPENBOTS_GITHUB_OWNER (default collective-sw; when set, a new .env pulls that
+# owner's images instead of the ones .env.example names), OPENBOTS_REPO (clone
+# URL, default that owner's OpenBots), OPENBOTS_DIR (default ./OpenBots).
 set -euo pipefail
 
-GITHUB_OWNER="${OPENBOTS_GITHUB_OWNER:-danielpang}"
+GITHUB_OWNER="${OPENBOTS_GITHUB_OWNER:-collective-sw}"
 REPO_URL="${OPENBOTS_REPO:-https://github.com/$GITHUB_OWNER/OpenBots.git}"
 DIR="${OPENBOTS_DIR:-OpenBots}"
 REF=""
@@ -93,14 +93,18 @@ if [ -f .env ]; then
 else
   log "Creating .env from .env.example"
   (umask 077 && cp .env.example .env)
-  # The release workflow publishes to ghcr.io/<owner in lower case>/openbots.
-  prefix="ghcr.io/$(printf '%s' "$GITHUB_OWNER" | tr '[:upper:]' '[:lower:]')/openbots"
-  awk -v prefix="$prefix" '
-    /^OPENBOTS_IMAGE_PREFIX=/ { print "OPENBOTS_IMAGE_PREFIX=" prefix; next }
-    { print }
-  ' .env >.env.tmp
-  chmod 600 .env.tmp
-  mv .env.tmp .env
+  # .env.example names the images: a release's bundle its own, a checkout the
+  # project's. Another owner's release workflow publishes to
+  # ghcr.io/<owner in lower case>/openbots.
+  if [ -n "${OPENBOTS_GITHUB_OWNER:-}" ]; then
+    prefix="ghcr.io/$(printf '%s' "$GITHUB_OWNER" | tr '[:upper:]' '[:lower:]')/openbots"
+    awk -v prefix="$prefix" '
+      /^OPENBOTS_IMAGE_PREFIX=/ { print "OPENBOTS_IMAGE_PREFIX=" prefix; next }
+      { print }
+    ' .env >.env.tmp
+    chmod 600 .env.tmp
+    mv .env.tmp .env
+  fi
 fi
 
 generate_key() {

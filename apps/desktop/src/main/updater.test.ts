@@ -106,7 +106,7 @@ test('manual background checks show a toast, while downloads still require conse
   const urls: string[] = [];
   let consent = false;
   const f = fixture(undefined, {
-    repository: 'danielpang/OpenBots',
+    repository: 'collective-sw/OpenBots',
     confirmDownload: async () => consent,
     openDownload: async (url) => {
       urls.push(url);
@@ -125,7 +125,7 @@ test('manual background checks show a toast, while downloads still require conse
   consent = true;
   await f.updates.check(true);
   assert.deepEqual(urls, [
-    'https://github.com/danielpang/OpenBots/releases/download/v1.2.3/OpenBots-1.2.3-universal.dmg',
+    'https://github.com/collective-sw/OpenBots/releases/download/v1.2.3/OpenBots-1.2.3-universal.dmg',
   ]);
   assert.deepEqual(f.calls, []); // No signature staging, notification, shutdown, or installation.
   assert.equal(f.updates.menu.label, 'Check for Updates...');
@@ -135,7 +135,7 @@ test('manual background checks show a toast, while downloads still require conse
 
 test('dismissing an update is shared across windows and only a new version returns', async () => {
   const f = fixture(undefined, {
-    repository: 'danielpang/OpenBots',
+    repository: 'collective-sw/OpenBots',
     confirmDownload: async () => false,
     openDownload: async () => {},
   });
@@ -161,7 +161,7 @@ test('repeated manual checks share one version lookup and confirmation', async (
   const consent = deferred<boolean>();
   let prompts = 0;
   const f = fixture(undefined, {
-    repository: 'danielpang/OpenBots',
+    repository: 'collective-sw/OpenBots',
     confirmDownload: () => {
       prompts++;
       return consent.promise;
@@ -182,7 +182,7 @@ test('manual mode reports current versions and recovers from a browser failure',
   let fail = true;
   const urls: string[] = [];
   const f = fixture(undefined, {
-    repository: 'danielpang/OpenBots',
+    repository: 'collective-sw/OpenBots',
     confirmDownload: async () => true,
     openDownload: async (url) => {
       if (fail) throw new Error('Browser could not open');
@@ -205,11 +205,11 @@ test('manual installer selection requires an exact stable release, universal DMG
   const info = manualRelease().updateInfo;
   assert.equal(
     manualDownloadUrl(info),
-    'https://github.com/danielpang/OpenBots/releases/download/v1.2.3/OpenBots-1.2.3-universal.dmg',
+    'https://github.com/collective-sw/OpenBots/releases/download/v1.2.3/OpenBots-1.2.3-universal.dmg',
   );
   assert.equal(
     manualDownloadUrl({ ...info, tag: '1.2.3' } as UpdateInfo),
-    'https://github.com/danielpang/OpenBots/releases/download/1.2.3/OpenBots-1.2.3-universal.dmg',
+    'https://github.com/collective-sw/OpenBots/releases/download/1.2.3/OpenBots-1.2.3-universal.dmg',
   );
   assert.equal(
     manualDownloadUrl(info, 'ada/OpenBots-fork'),
@@ -222,7 +222,7 @@ test('manual installer selection requires an exact stable release, universal DMG
       files: [{ url: 'OpenBots-1.2.3-universal-mac.zip', sha512: 'checksum' }],
     }),
   ).toBe(
-    'https://github.com/danielpang/OpenBots/releases/download/v1.2.3/OpenBots-1.2.3-universal.dmg',
+    'https://github.com/collective-sw/OpenBots/releases/download/v1.2.3/OpenBots-1.2.3-universal.dmg',
   );
   for (const patch of [
     { version: '1.2.3-beta.1' },

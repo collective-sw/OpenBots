@@ -26,7 +26,7 @@ export type ReleaseImage = (typeof RELEASE_IMAGES)[number];
 export type ImageArch = 'amd64' | 'arm64';
 
 /** The repository the release workflow publishes to when the app does not say otherwise. */
-export const DEFAULT_RELEASE_REPOSITORY = 'danielpang/OpenBots';
+export const DEFAULT_RELEASE_REPOSITORY = 'collective-sw/OpenBots';
 
 export type ReleaseImageFailure = 'arch' | 'download' | 'checksum' | 'load';
 

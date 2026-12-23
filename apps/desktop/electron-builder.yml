@@ -66,4 +66,4 @@ dmg:
 
 # electron-updater reads latest-mac.yml from the GitHub Release the publish
 # settings name. They live in electron-builder.publish.cjs, which takes the
-# repository from GITHUB_REPOSITORY in CI and defaults to danielpang/OpenBots.
+# repository from GITHUB_REPOSITORY in CI and defaults to collective-sw/OpenBots.

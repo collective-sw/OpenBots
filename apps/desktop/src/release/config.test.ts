@@ -112,11 +112,11 @@ describe('electron-builder.yml', () => {
 
   it('updates from the v<version> GitHub Release of GITHUB_REPOSITORY, or the default repository', () => {
     expect(builderConfig.extends).toBe('./electron-builder.publish.cjs');
-    expect(publishModule.DEFAULT_REPOSITORY).toBe('danielpang/OpenBots');
+    expect(publishModule.DEFAULT_REPOSITORY).toBe('collective-sw/OpenBots');
     expect(publishModule.publishConfig({}).publish).toEqual([
       {
         provider: 'github',
-        owner: 'danielpang',
+        owner: 'collective-sw',
         repo: 'OpenBots',
         tagNamePrefix: 'v',
         releaseType: 'draft',
@@ -129,7 +129,7 @@ describe('electron-builder.yml', () => {
     });
     for (const bad of ['', 'no-slash', 'a/b/c', 'a b/c', '../x']) {
       expect(publishModule.releaseRepository({ GITHUB_REPOSITORY: bad }).slug).toBe(
-        'danielpang/OpenBots',
+        'collective-sw/OpenBots',
       );
     }
   });
@@ -142,7 +142,7 @@ describe('electron-builder.yml', () => {
     try {
       delete process.env.GITHUB_REPOSITORY;
       expect(await getConfig(desktopDir, null, null)).toMatchObject({
-        publish: [{ provider: 'github', owner: 'danielpang', repo: 'OpenBots' }],
+        publish: [{ provider: 'github', owner: 'collective-sw', repo: 'OpenBots' }],
       });
       process.env.GITHUB_REPOSITORY = 'ada/OpenBots-fork';
       expect(await getConfig(desktopDir, null, null)).toMatchObject({
@@ -535,7 +535,7 @@ describe('Homebrew cask template', () => {
     expect(template).toContain(
       'https://github.com/{{REPOSITORY}}/releases/download/v#{version}/OpenBots-#{version}-universal.dmg',
     );
-    expect(template).not.toContain('danielpang');
+    expect(template).not.toContain('collective-sw');
     expect(template).toContain('app "OpenBots.app"');
   });
 });
