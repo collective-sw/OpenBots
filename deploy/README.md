@@ -4,10 +4,10 @@ Templates for running OpenBots around the clock on a machine you rent, so Bots a
 
 ## Two shapes
 
-| Shape                | What runs                                                                                                                                                                                      | Use it where                                                                                                                  |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| **Compose stack**    | The full install: the server, Postgres and Redis in their own containers, and each Bot's computer in its own container behind the Docker guard and the sandbox firewall                        | Any VM where you can run Docker: EC2, Hetzner, DigitalOcean, a home server. **This is the hardened path; prefer it.**         |
-| **Standalone image** | `ghcr.io/danielpang/openbots/standalone`: the server, Postgres, Redis and the Bots' computer in one container, with one volume at `/data`. About 2 GB of memory and 2 CPUs, port 3000 optional | A platform that runs one container and no Docker inside it: Fly Machines, Sprites, Railway, Render. Also one person on one VM |
+| Shape                | What runs                                                                                                                                                                                         | Use it where                                                                                                                  |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **Compose stack**    | The full install: the server, Postgres and Redis in their own containers, and each Bot's computer in its own container behind the Docker guard and the sandbox firewall                           | Any VM where you can run Docker: EC2, Hetzner, DigitalOcean, a home server. **This is the hardened path; prefer it.**         |
+| **Standalone image** | `ghcr.io/collective-sw/openbots/standalone`: the server, Postgres, Redis and the Bots' computer in one container, with one volume at `/data`. About 2 GB of memory and 2 CPUs, port 3000 optional | A platform that runs one container and no Docker inside it: Fly Machines, Sprites, Railway, Render. Also one person on one VM |
 
 The difference is isolation. In the compose stack a Bot's shell runs in a separate container that cannot reach the server, the database or the network the server is on. In the standalone image the Bots' shells run in the same container as the server, as another user, on one kernel. They cannot read the server's files or secrets, but they can reach the server's port on loopback (every route still needs a key the Bot does not have) and the VM's own network, including a cloud metadata address unless you block it.
 
@@ -31,7 +31,7 @@ docker run -d --name openbots --restart unless-stopped \
   --stop-timeout 60 --pids-limit 4096 --cap-add NET_ADMIN \
   --log-opt max-size=10m --log-opt max-file=3 \
   -v openbots-data:/data -e OPENBOTS_RELAY_URL=wss://<the relay> \
-  ghcr.io/danielpang/openbots/standalone:<release>
+  ghcr.io/collective-sw/openbots/standalone:<release>
 docker exec -it openbots openbots pair
 ```
 

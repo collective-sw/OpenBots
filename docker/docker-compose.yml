@@ -13,7 +13,7 @@ services:
   openbots:
     # Published by .github/workflows/release.yml; see OPENBOTS_IMAGE_PREFIX in
     # .env.example.
-    image: ${OPENBOTS_IMAGE_PREFIX:-ghcr.io/danielpang/openbots}/server:${OPENBOTS_VERSION:-latest}
+    image: ${OPENBOTS_IMAGE_PREFIX:-ghcr.io/collective-sw/openbots}/server:${OPENBOTS_VERSION:-latest}
     # Used when the image is not published or not pullable: builds this checkout.
     build:
       context: .
@@ -45,7 +45,7 @@ services:
       # a computer is never a proxy.
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.16.0.0/13,172.24.0.0/14,172.28.0.0/15,172.31.0.0/16}
       # The computer image of the same release as the server, unless .env names one.
-      OPENBOTS_SANDBOX_IMAGE: ${OPENBOTS_SANDBOX_IMAGE:-${OPENBOTS_IMAGE_PREFIX:-ghcr.io/danielpang/openbots}/computer:${OPENBOTS_VERSION:-latest}}
+      OPENBOTS_SANDBOX_IMAGE: ${OPENBOTS_SANDBOX_IMAGE:-${OPENBOTS_IMAGE_PREFIX:-ghcr.io/collective-sw/openbots}/computer:${OPENBOTS_VERSION:-latest}}
       # The sandbox network below, so the computers join the one this stack made.
       OPENBOTS_SANDBOX_NETWORK: ${OPENBOTS_SANDBOX_NETWORK:-openbots-sbx}
       OPENBOTS_SANDBOX_BRIDGE: ${OPENBOTS_SANDBOX_BRIDGE:-${OPENBOTS_SANDBOX_NETWORK:-openbots-sbx}}
@@ -125,7 +125,7 @@ services:
   # else gets a 403. It runs from the server image, holds no secrets, and the
   # provider refuses a DOCKER_HOST that is not this guard.
   docker-guard:
-    image: ${OPENBOTS_IMAGE_PREFIX:-ghcr.io/danielpang/openbots}/server:${OPENBOTS_VERSION:-latest}
+    image: ${OPENBOTS_IMAGE_PREFIX:-ghcr.io/collective-sw/openbots}/server:${OPENBOTS_VERSION:-latest}
     build:
       context: .
       dockerfile: docker/server.Dockerfile
@@ -137,7 +137,7 @@ services:
     security_opt: ['no-new-privileges:true']
     environment:
       OPENBOTS_DOCKER_UPSTREAM: tcp://docker-socket-proxy:2375
-      OPENBOTS_SANDBOX_IMAGE: ${OPENBOTS_SANDBOX_IMAGE:-${OPENBOTS_IMAGE_PREFIX:-ghcr.io/danielpang/openbots}/computer:${OPENBOTS_VERSION:-latest}}
+      OPENBOTS_SANDBOX_IMAGE: ${OPENBOTS_SANDBOX_IMAGE:-${OPENBOTS_IMAGE_PREFIX:-ghcr.io/collective-sw/openbots}/computer:${OPENBOTS_VERSION:-latest}}
       # The only network computers may join, and its bridge.
       OPENBOTS_SANDBOX_NETWORK: ${OPENBOTS_SANDBOX_NETWORK:-openbots-sbx}
       OPENBOTS_SANDBOX_BRIDGE: ${OPENBOTS_SANDBOX_BRIDGE:-${OPENBOTS_SANDBOX_NETWORK:-openbots-sbx}}
@@ -193,7 +193,7 @@ services:
     # Published by .github/workflows/release.yml with the server and computer
     # images; the Mac app's local stack has no build context and runs it from
     # there.
-    image: ${OPENBOTS_IMAGE_PREFIX:-ghcr.io/danielpang/openbots}/sandbox-firewall:${OPENBOTS_VERSION:-latest}
+    image: ${OPENBOTS_IMAGE_PREFIX:-ghcr.io/collective-sw/openbots}/sandbox-firewall:${OPENBOTS_VERSION:-latest}
     # Used when the image is not published or not pullable: builds this checkout.
     build:
       context: docker

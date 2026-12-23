@@ -186,11 +186,11 @@ Each release tag (`v1.2.0`) publishes five images for linux/amd64 and linux/arm6
 is pushed), and attaches the release files listed above
 ([apps/desktop/RELEASING.md](../apps/desktop/RELEASING.md)):
 
-- `ghcr.io/danielpang/openbots/server`
-- `ghcr.io/danielpang/openbots/computer`
-- `ghcr.io/danielpang/openbots/sandbox-firewall`
-- `ghcr.io/danielpang/openbots/relay` (the private relay)
-- `ghcr.io/danielpang/openbots/standalone` (all of OpenBots in one container, see
+- `ghcr.io/collective-sw/openbots/server`
+- `ghcr.io/collective-sw/openbots/computer`
+- `ghcr.io/collective-sw/openbots/sandbox-firewall`
+- `ghcr.io/collective-sw/openbots/relay` (the private relay)
+- `ghcr.io/collective-sw/openbots/standalone` (all of OpenBots in one container, see
   [Run OpenBots 24/7 on a VM](#run-openbots-247-on-a-vm))
 
 In `.env`, `OPENBOTS_IMAGE_PREFIX` says where the images come from (a fork publishes to
@@ -238,6 +238,16 @@ made again from it at its next start, keeping its files and browser logins (the 
 the run's event row say it is updating). A running computer is never replaced under a task: it
 moves after it next stops, at its idle timeout or when you press Stop on its Computer page and
 start it again.
+
+Upgrading from 0.1.0 or earlier: OpenBots moved to `collective-sw`, and later releases publish their
+images only there. The old address keeps the images it has, so an install that still names it stays
+on 0.1.0 without an error, even with `OPENBOTS_VERSION=latest`. The Mac app changes this by itself
+when it upgrades. Elsewhere, change it once before you upgrade:
+
+- Compose: set `OPENBOTS_IMAGE_PREFIX=ghcr.io/collective-sw/openbots` in `.env`. If you set
+  `OPENBOTS_SANDBOX_IMAGE` to an image under `ghcr.io/danielpang/openbots`, change that too.
+- Standalone image, Fly or a private relay: use `ghcr.io/collective-sw/openbots/standalone` or
+  `ghcr.io/collective-sw/openbots/relay` in your `docker run` command or `fly.toml`.
 
 Upgrading to the release that moves to Node 24: the server, the relay and the Bots' computer now
 need Node 24. The official images (server, computer, relay and standalone) already include it, so a

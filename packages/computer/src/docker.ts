@@ -105,7 +105,7 @@ export const AGENT_PORT = 7070;
  * (.github/workflows/release.yml); compose derives its own from
  * OPENBOTS_IMAGE_PREFIX and OPENBOTS_VERSION instead.
  */
-export const DEFAULT_SANDBOX_IMAGE = 'ghcr.io/danielpang/openbots/computer:latest';
+export const DEFAULT_SANDBOX_IMAGE = 'ghcr.io/collective-sw/openbots/computer:latest';
 /**
  * The only environment the sandbox gets: no provider keys, no database or
  * master key (plan 9.5), and not the agent token, which goes in a file (S-7).

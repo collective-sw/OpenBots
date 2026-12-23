@@ -67,10 +67,10 @@ For several machines, draining and metrics:
 The relay speaks plain HTTP and WebSocket. Run it behind any TLS terminator (Caddy, nginx, a cloud load balancer) that passes WebSocket upgrades, and point servers at its `wss://` URL with `OPENBOTS_RELAY_URL`.
 
 ```sh
-docker build -f docker/relay.Dockerfile -t ghcr.io/danielpang/openbots/relay .
+docker build -f docker/relay.Dockerfile -t ghcr.io/collective-sw/openbots/relay .
 docker run -d --name openbots-relay -p 3200:3200 \
   -e RELAY_TRUST_PROXY=true \
-  ghcr.io/danielpang/openbots/relay
+  ghcr.io/collective-sw/openbots/relay
 ```
 
 With push (only the project's own relay has the App Store key):
@@ -81,7 +81,7 @@ docker run -d --name openbots-relay -p 3200:3200 \
   -v /srv/openbots/apns.p8:/run/secrets/apns.p8:ro \
   -e RELAY_APNS_KEY_FILE=/run/secrets/apns.p8 \
   -e RELAY_APNS_KEY_ID=... -e RELAY_APNS_TEAM_ID=... -e RELAY_APNS_TOPIC=... \
-  ghcr.io/danielpang/openbots/relay
+  ghcr.io/collective-sw/openbots/relay
 ```
 
 The image runs as an unprivileged user, writes nothing to disk and answers its healthcheck on `/healthz`. On SIGTERM it drains (below): it reports not ready, takes nothing new, and closes what is left with 1012 after the grace period, so servers and phones reconnect to whatever serves next. Give the container a stop timeout longer than `RELAY_DRAIN_GRACE_MS` (`docker stop -t 30`).

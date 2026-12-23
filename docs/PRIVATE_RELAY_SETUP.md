@@ -37,7 +37,7 @@ docker run -d --name openbots-relay \
   --log-opt max-size=10m --log-opt max-file=3 \
   -p 127.0.0.1:3200:3200 \
   -e RELAY_TRUST_PROXY=true \
-  ghcr.io/danielpang/openbots/relay:<release>
+  ghcr.io/collective-sw/openbots/relay:<release>
 ```
 
 `RELAY_TRUST_PROXY=true` assumes requests come only from the trusted reverse proxy. Do not expose

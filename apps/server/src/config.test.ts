@@ -17,7 +17,7 @@ describe('loadConfig', () => {
     expect(config).toMatchObject({
       publicUrl: 'http://localhost:3000',
       databaseUrl: base.DATABASE_URL,
-      sandboxImage: 'ghcr.io/danielpang/openbots/computer:latest',
+      sandboxImage: 'ghcr.io/collective-sw/openbots/computer:latest',
       deployment: 'self_hosted',
       githubConnectorClientId: 'Iv23liyL74CRKUWIUXhq',
       githubConnectorAppSlug: 'openbots-github',

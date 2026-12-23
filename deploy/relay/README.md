@@ -52,7 +52,7 @@ Leave `RELAY_NODE_ID` unset. On Fly the relay uses the Machine's own `FLY_MACHIN
 
 ## Deploy, and keep one Machine
 
-`.github/workflows/deploy-relay.yml` deploys the relay (see below). For the first deploy, run it by hand from the Actions tab (Deploy relay, Run workflow) once the secrets are set, or deploy a release from GHCR yourself with `fly deploy --ha=false --image ghcr.io/danielpang/openbots/relay:<version>`. Without `--ha=false`, the first `fly deploy` of an app creates two Machines. Then make sure there is exactly one:
+`.github/workflows/deploy-relay.yml` deploys the relay (see below). For the first deploy, run it by hand from the Actions tab (Deploy relay, Run workflow) once the secrets are set, or deploy a release from GHCR yourself with `fly deploy --ha=false --image ghcr.io/collective-sw/openbots/relay:<version>`. Without `--ha=false`, the first `fly deploy` of an app creates two Machines. Then make sure there is exactly one:
 
 ```sh
 fly scale count 1 --yes     # destroys any Machine past the first

@@ -574,7 +574,7 @@ describe('computer API', () => {
     expect((await call(dana, 'POST', '/computer/start')).status).toBe(200);
     const made = creates().length;
 
-    t.deps.config.sandboxImage = 'ghcr.io/danielpang/openbots/computer:9.9.9';
+    t.deps.config.sandboxImage = 'ghcr.io/collective-sw/openbots/computer:9.9.9';
     try {
       // Running: it keeps its container, so no task loses its machine.
       expect((await call(dana, 'POST', '/computer/start')).status).toBe(200);
@@ -585,14 +585,14 @@ describe('computer API', () => {
       const seen = events.length;
       expect((await call(dana, 'POST', '/computer/start')).status).toBe(200);
       expect(creates()).toHaveLength(made + 1);
-      expect(imageOf(-1)).toBe('ghcr.io/danielpang/openbots/computer:9.9.9');
+      expect(imageOf(-1)).toBe('ghcr.io/collective-sw/openbots/computer:9.9.9');
       expect(statusesSince(seen)).toEqual(['updating', 'stopped', 'starting', 'running']);
       expect(computer.docker.volumes).toEqual(volumes);
       const [row] = await t.db
         .select()
         .from(schema.computers)
         .where(eq(schema.computers.ownerId, danaId));
-      expect(row!.spec).toMatchObject({ image: 'ghcr.io/danielpang/openbots/computer:9.9.9' });
+      expect(row!.spec).toMatchObject({ image: 'ghcr.io/collective-sw/openbots/computer:9.9.9' });
       const [audit] = await t.db
         .select()
         .from(schema.auditLog)
@@ -601,7 +601,7 @@ describe('computer API', () => {
         .limit(1);
       expect(audit!.metadata).toMatchObject({
         updated: true,
-        image: 'ghcr.io/danielpang/openbots/computer:9.9.9',
+        image: 'ghcr.io/collective-sw/openbots/computer:9.9.9',
       });
 
       // Up to date since: started as it is.

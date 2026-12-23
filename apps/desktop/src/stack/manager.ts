@@ -147,6 +147,8 @@ export interface StackManagerOptions {
   defaultRelayUrl?: string;
   /** Shared relays that no longer serve; a `.env` naming one gets `defaultRelayUrl`. */
   retiredRelayUrls?: readonly string[];
+  /** Registries releases no longer go to; a `.env` naming one gets the template's with its next upgrade. */
+  retiredImagePrefixes?: readonly string[];
   exec?: Exec;
   spawn?: Spawn;
   files?: StackFiles;
@@ -387,6 +389,7 @@ export function withImages(env: string, images: ImageOverrides | undefined): str
   return next;
 }
 
+const IMAGE_PREFIX_KEY = 'OPENBOTS_IMAGE_PREFIX';
 const IMAGE_PREFIX = /^[A-Za-z0-9][A-Za-z0-9._:/-]*$/;
 const IMAGE_TAG = /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$/;
 
@@ -886,7 +889,15 @@ export function createStackManager(options: StackManagerOptions): StackManager {
     }
     const upgrade = pendingUpgrade(current, options.serverVersion);
     if (upgrade) {
-      await files.writeFile(paths.envFile, setEnvValue(current, 'OPENBOTS_VERSION', upgrade.to));
+      // Only with an upgrade: the release it runs now may exist in the old registry alone.
+      let moved = current;
+      if (
+        options.retiredImagePrefixes?.includes(envValue(current, IMAGE_PREFIX_KEY)?.trim() ?? '')
+      ) {
+        const prefix = envValue(await files.readFile(paths.envTemplate), IMAGE_PREFIX_KEY)?.trim();
+        if (prefix) moved = setEnvValue(current, IMAGE_PREFIX_KEY, prefix);
+      }
+      await files.writeFile(paths.envFile, setEnvValue(moved, 'OPENBOTS_VERSION', upgrade.to));
     }
     if (pull || !(await imagesPresent(docker.cli, name))) {
       onPhase?.('pulling');

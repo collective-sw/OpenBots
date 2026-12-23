@@ -295,7 +295,7 @@ describe('computer tools in a run', () => {
   it('says so in the row when the start updated the computer first (plan 16.3)', async () => {
     expect((await call('POST', '/computer/stop')).status).toBe(200);
     const old = t.deps.config.sandboxImage;
-    t.deps.config.sandboxImage = 'ghcr.io/danielpang/openbots/computer:9.9.9';
+    t.deps.config.sandboxImage = 'ghcr.io/collective-sw/openbots/computer:9.9.9';
     try {
       const bot = await newBot('Updater', [
         [{ tool: 'list_dir', args: {}, id: 'u1' }],

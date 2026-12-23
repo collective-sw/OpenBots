@@ -2,7 +2,7 @@
 # The OpenBots private relay: host links, client streams and the APNs gateway
 # (apps/relay, docs/RELAY_PROTOCOL.md). Build from the repository root:
 #
-#   docker build -f docker/relay.Dockerfile -t ghcr.io/danielpang/openbots/relay .
+#   docker build -f docker/relay.Dockerfile -t ghcr.io/collective-sw/openbots/relay .
 #
 # It speaks plain HTTP and WebSocket on 3200; put it behind a TLS terminator
 # and set RELAY_TRUST_PROXY=true so it reads client addresses from the proxy.

@@ -36,6 +36,7 @@ import { registerStackIpc } from '../stack/bridge.js';
 import { bundledStackPaths, type StackPaths } from '../stack/compose.js';
 import {
   DEFAULT_RELEASE_REPOSITORY,
+  RETIRED_IMAGE_PREFIXES,
   releaseImageLoader,
   repositoryFromAppUpdateYml,
 } from '../images/release-archive.js';
@@ -174,6 +175,7 @@ const stack = createStackManager({
   projectName: PREVIEW_BUILD ? 'openbots-preview' : undefined,
   defaultRelayUrl: SHARED_RELAY_URL,
   retiredRelayUrls: RETIRED_SHARED_RELAY_URLS,
+  retiredImagePrefixes: RETIRED_IMAGE_PREFIXES,
   serverVersion: app.isPackaged ? app.getVersion() : undefined,
   // `OPENBOTS_IMAGE_PREFIX=openbots-local OPENBOTS_VERSION=dev pnpm dev` runs images built from source.
   images: devImageOverrides(process.env, app.isPackaged),
