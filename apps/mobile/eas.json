@@ -42,8 +42,7 @@
       "ios": {
         "ascApiKeyPath": "$EXPO_ASC_API_KEY_PATH",
         "ascApiKeyId": "$EXPO_ASC_KEY_ID",
-        "ascApiKeyIssuerId": "$EXPO_ASC_ISSUER_ID",
-        "ascAppId": "$OPENBOTS_ASC_APP_ID"
+        "ascApiKeyIssuerId": "$EXPO_ASC_ISSUER_ID"
       }
     },
     "preview": { "extends": "production" }
