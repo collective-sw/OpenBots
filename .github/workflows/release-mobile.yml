@@ -83,6 +83,12 @@ jobs:
           printf '%s' "$APPLE_API_KEY_P8_BASE64" | base64 --decode >"$key"
           chmod 600 "$key"
           echo "EXPO_ASC_API_KEY_PATH=$key" >>"$GITHUB_ENV"
+      - name: Write App Store Connect app ID
+        if: steps.signing.outputs.signed == 'true'
+        working-directory: apps/mobile
+        # eas-cli expands variables in the API key fields of eas.json but not in ascAppId.
+        run: |
+          node -e 'const fs=require("node:fs"); const id=process.env.OPENBOTS_ASC_APP_ID; if(!/^\d+$/.test(id)) throw new Error("OPENBOTS_ASC_APP_ID must be the numeric Apple ID of the app"); const eas=JSON.parse(fs.readFileSync("eas.json","utf8")); eas.submit.production.ios.ascAppId=id; fs.writeFileSync("eas.json",JSON.stringify(eas,null,2))'
       - name: Build signed IPA with EAS
         if: steps.signing.outputs.signed == 'true'
         working-directory: apps/mobile

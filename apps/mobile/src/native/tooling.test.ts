@@ -37,6 +37,19 @@ describe('EAS build toolchain', () => {
   );
 });
 
+describe('EAS submit profiles', () => {
+  it('only uses variables in the fields eas-cli expands', () => {
+    const eas = JSON.parse(readFileSync(new URL('../../eas.json', import.meta.url), 'utf8')) as {
+      submit: Record<string, { ios?: Record<string, string> }>;
+    };
+    const expanded = ['ascApiKeyPath', 'ascApiKeyId', 'ascApiKeyIssuerId'];
+    const unexpanded = Object.values(eas.submit)
+      .flatMap((profile) => Object.entries(profile.ios ?? {}))
+      .filter(([field, value]) => value.includes('$') && !expanded.includes(field));
+    expect(unexpanded).toEqual([]);
+  });
+});
+
 describe('Expo tooling security overrides', () => {
   it.each([
     'docker/server.Dockerfile',
